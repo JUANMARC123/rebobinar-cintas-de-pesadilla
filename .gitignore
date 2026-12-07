@@ -1,0 +1,7 @@
+node_modules
+dist
+public/game/*
+!public/game/index.html
+shots
+*.local
+.DS_Store

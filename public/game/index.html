@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#070608" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <title>Rebobinar: Cintas de Pesadilla — Juego</title>
+    <style>
+      :root {
+        --ink: #070608;
+        --osd: #a8e6a0;
+        --tape: #a03028;
+        --muted: #8c8173;
+        --bone: #e8e1d0;
+        --line: rgba(216, 201, 172, 0.22);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--ink);
+      }
+
+      body {
+        color: var(--bone);
+        font-family: 'Courier New', monospace;
+      }
+
+      #unity-container {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ink);
+      }
+
+      #unity-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        max-width: calc(100vh * 1.6);
+        max-height: calc(100vw / 1.6);
+        overflow: hidden;
+        background: #000;
+        aspect-ratio: 16 / 10;
+      }
+
+      #unity-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        outline: none;
+      }
+
+      #unity-loading {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 24px;
+        background: var(--ink);
+        text-align: center;
+      }
+
+      .loader-kicker {
+        margin: 0;
+        color: var(--osd);
+        font-size: 10px;
+        letter-spacing: 0.18em;
+      }
+
+      .loader-title {
+        margin: 0;
+        color: var(--bone);
+        font-size: clamp(18px, 4vw, 28px);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .loader-title span {
+        color: var(--tape);
+      }
+
+      .loader-bar {
+        width: min(320px, 72vw);
+        height: 6px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #0b0a09;
+      }
+
+      .loader-bar i {
+        display: block;
+        width: 0%;
+        height: 100%;
+        background: var(--osd);
+        box-shadow: 0 0 12px rgba(168, 230, 160, 0.5);
+        transition: width 0.2s linear;
+      }
+
+      .loader-meta {
+        display: flex;
+        gap: 16px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 9px;
+        letter-spacing: 0.12em;
+      }
+
+      .loader-meta b {
+        color: var(--osd);
+        font-weight: 400;
+      }
+
+      .loader-note {
+        max-width: 46ch;
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .loader-error {
+        display: none;
+        max-width: 52ch;
+        margin: 0;
+        color: #e8b0a0;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      #unity-warning {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 3;
+        display: none;
+        padding: 8px 12px;
+        background: #2a0b0b;
+        color: #f0d0c8;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      #unity-warning div {
+        padding: 4px 0;
+      }
+
+      @media (max-width: 600px) {
+        #unity-frame {
+          max-width: 100vw;
+          max-height: calc(100vw / 1.6);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container">
+      <div id="unity-frame">
+        <canvas
+          id="unity-canvas"
+          width="960"
+          height="600"
+          tabindex="0"
+          aria-label="Juego Rebobinar: Cintas de Pesadilla"
+        ></canvas>
+
+        <div id="unity-loading">
+          <p class="loader-kicker">// SEÑAL DE ENTRADA</p>
+          <p class="loader-title">REBOBINAR <span>·</span> CINTAS DE PESADILLA</p>
+          <div
+            class="loader-bar"
+            role="progressbar"
+            aria-label="Cargando el juego"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <i id="loader-fill"></i>
+          </div>
+          <p class="loader-meta">
+            <span>CARGANDO CINTA</span>
+            <b id="loader-pct">0%</b>
+          </p>
+          <p class="loader-note">
+            La primera vez se descargan ≈129 MB. No cierres esta pestaña. Si el teclado no
+            responde, haz clic dentro del marco.
+          </p>
+          <p id="loader-error" class="loader-error"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="unity-warning"></div>
+
+    <script>
+      var canvas = document.querySelector('#unity-canvas')
+      var loading = document.querySelector('#unity-loading')
+      var fill = document.querySelector('#loader-fill')
+      var pct = document.querySelector('#loader-pct')
+      var errorBox = document.querySelector('#loader-error')
+      var bar = document.querySelector('.loader-bar')
+
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector('#unity-warning')
+        var div = document.createElement('div')
+        div.innerHTML = msg
+        warningBanner.appendChild(div)
+        warningBanner.style.display = 'block'
+
+        if (type === 'error') {
+          div.style.color = '#ffd0c8'
+          window.setTimeout(function () {
+            warningBanner.style.display = 'none'
+          }, 12000)
+          return
+        }
+
+        window.setTimeout(function () {
+          if (div.parentNode) div.parentNode.removeChild(div)
+          if (!warningBanner.children.length) warningBanner.style.display = 'none'
+        }, 6000)
+      }
+
+      var buildUrl = 'Build'
+      var loaderUrl = buildUrl + '/Rebobinar Cintas de Pesadilla.loader.js'
+      var config = {
+        dataUrl: buildUrl + '/Rebobinar Cintas de Pesadilla.data.unityweb',
+        frameworkUrl: buildUrl + '/Rebobinar Cintas de Pesadilla.framework.js.unityweb',
+        codeUrl: buildUrl + '/Rebobinar Cintas de Pesadilla.wasm.unityweb',
+        streamingAssetsUrl: 'StreamingAssets',
+        companyName: 'DefaultCompany',
+        productName: 'Rebobinar: Cintas de Pesadilla',
+        productVersion: '1.0',
+        showBanner: unityShowBanner,
+      }
+
+      var script = document.createElement('script')
+      script.src = loaderUrl
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          var value = Math.round(progress * 100)
+          fill.style.width = value + '%'
+          pct.textContent = value + '%'
+          bar.setAttribute('aria-valuenow', String(value))
+        })
+          .then(function (unityInstance) {
+            loading.style.display = 'none'
+            window.__rebobinarUnity = unityInstance
+            try {
+              canvas.focus()
+            } catch (error) {
+              // El foco del teclado se resuelve al hacer clic dentro del juego.
+            }
+          })
+          .catch(function (message) {
+            errorBox.style.display = 'block'
+            errorBox.textContent =
+              'No se pudo cargar la cinta: ' +
+              message +
+              '. Recarga la página o abre el juego en una pestaña nueva.'
+            pct.textContent = 'ERROR'
+          })
+      }
+      script.onerror = function () {
+        errorBox.style.display = 'block'
+        errorBox.textContent =
+          'No se encontró el cargador del juego. Comprueba que la carpeta Build/ está publicada.'
+        pct.textContent = 'ERROR'
+      }
+      document.body.appendChild(script)
+    </script>
+  </body>
+</html>

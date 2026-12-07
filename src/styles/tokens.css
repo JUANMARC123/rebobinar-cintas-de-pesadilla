@@ -1,0 +1,29 @@
+:root {
+  --ink: #070608;
+  --ink-2: #0b0909;
+  --wood: #1a100c;
+  --wood-2: #2a1810;
+  --tape-red: #a03028;
+  --tape-red-bright: #c04034;
+  --tape-red-deep: #782820;
+  --moss: #90b888;
+  --osd: #a8e6a0;
+  --crt: #506880;
+  --crt-deep: #2a3a48;
+  --health: #a81612;
+  --stamina: #d49018;
+  --battery: #e0a050;
+  --paper: #d8c9ac;
+  --paper-dim: #b9a98c;
+  --bone: #e8e1d0;
+  --muted: #8c8173;
+  --line: rgba(216, 201, 172, 0.16);
+  --line-strong: rgba(216, 201, 172, 0.34);
+  --font-osd: 'Silkscreen', monospace;
+  --font-doc: 'Special Elite', serif;
+  --font-ui: 'Barlow Condensed', sans-serif;
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --header-h: 76px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juanmarc123.github.io/rebobinar-cintas-de-pesadilla/sitemap.xml

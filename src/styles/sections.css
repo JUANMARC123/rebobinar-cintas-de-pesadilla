@@ -1,0 +1,188 @@
+/* ------------------------------------------------------------------ */
+/* Responsive: section layouts                                         */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+  .game-layout,
+  .trailer-layout,
+  .download-layout,
+  .gdd-layout,
+  .controls-layout,
+  .lore-house {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-side__warning {
+    grid-column: 1 / -1;
+  }
+
+  .trailer-layout__side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .tapes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tape-card:nth-child(2) {
+    margin-top: 0;
+  }
+
+  .download-layout__visual {
+    order: 2;
+  }
+
+  .download-layout__info {
+    order: 1;
+  }
+
+  .gdd-layout__doc {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery-item--1,
+  .gallery-item--2,
+  .gallery-item--3,
+  .gallery-item--4 {
+    grid-column: span 6;
+  }
+
+  .gallery-item--5 {
+    grid-column: span 12;
+  }
+
+  .section-head__ghost {
+    font-size: clamp(72px, 12vw, 120px);
+  }
+}
+
+@media (max-width: 760px) {
+  .game-side,
+  .trailer-layout__side {
+    grid-template-columns: 1fr;
+  }
+
+  .download-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .control-row {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .gdd-layout__doc {
+    justify-content: center;
+  }
+
+  .card-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .section {
+    padding: 64px var(--gutter);
+  }
+
+  .section-head h2 {
+    font-size: clamp(36px, 11vw, 56px);
+  }
+
+  .section-head__lead {
+    font-size: 16px;
+  }
+
+  .control-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .gallery-item--1,
+  .gallery-item--2,
+  .gallery-item--3,
+  .gallery-item--4,
+  .gallery-item--5 {
+    grid-column: span 12;
+  }
+
+  .gallery-foot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gdd-doc,
+  .tape-box {
+    transform: none;
+  }
+
+  .gdd-doc__stamp {
+    top: 12px;
+    right: 12px;
+  }
+
+  .game-caption {
+    flex-direction: column;
+  }
+
+  .download-layout__caption {
+    flex-wrap: wrap;
+  }
+
+  .crt__actions {
+    gap: 6px;
+  }
+
+  .crt__actions button,
+  .crt__actions a {
+    font-size: 6px;
+  }
+
+  .mini-controls li {
+    font-size: 13px;
+  }
+
+  .chapter__label {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 460px) {
+  .tape-card__body h4 {
+    font-size: 26px;
+  }
+
+  .cards-block__head h3,
+  .tapes-block__head h3 {
+    font-size: 26px;
+  }
+
+  .card-row h4 {
+    font-size: 19px;
+  }
+
+  .download-info h3,
+  .gdd-info h3,
+  .lore-house__copy h3 {
+    font-size: 30px;
+  }
+
+  .section-head h2 {
+    font-size: 38px;
+  }
+
+  .manual__head {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
