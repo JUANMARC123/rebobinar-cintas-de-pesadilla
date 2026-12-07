@@ -26,7 +26,11 @@ await page.waitForTimeout(1000)
 
 const iframeHandle = await page.locator('.crt__iframe').elementHandle()
 const frame = await iframeHandle.contentFrame()
-await frame.waitForFunction(() => window.__rebobinarUnity !== undefined, { timeout: 180000 })
+await frame.waitForFunction(
+  () => window.__rebobinarUnity !== undefined,
+  null,
+  { timeout: 180000 },
+)
 await frame.waitForTimeout(3000)
 
 const gameState = await frame.evaluate(() => {

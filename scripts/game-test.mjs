@@ -10,7 +10,11 @@ page.on('pageerror', (err) => errors.push('PAGEERROR: ' + err.message))
 page.on('requestfailed', (req) => errors.push(`REQFAIL: ${req.url()} ${req.failure()?.errorText}`))
 
 await page.goto('http://127.0.0.1:5173/game/index.html', { waitUntil: 'load', timeout: 60000 })
-await page.waitForFunction(() => window.__rebobinarUnity !== undefined, { timeout: 180000 })
+await page.waitForFunction(
+  () => window.__rebobinarUnity !== undefined,
+  null,
+  { timeout: 180000 },
+)
 await page.waitForTimeout(4000)
 
 const state = await page.evaluate(() => {
