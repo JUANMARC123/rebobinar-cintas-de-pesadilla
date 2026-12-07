@@ -622,6 +622,17 @@
   color: var(--osd);
 }
 
+.footer__col--team {
+  min-width: 185px;
+}
+
+.footer__member {
+  color: var(--paper-dim);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;
@@ -765,7 +776,13 @@
   }
 
   .footer__cols {
-    gap: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+  }
+
+  .footer__col--team {
+    grid-column: 1 / -1;
   }
 
   .intro-overlay {

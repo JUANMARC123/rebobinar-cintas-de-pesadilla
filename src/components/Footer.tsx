@@ -31,7 +31,10 @@ export default function Footer({ onOpenIntro }: FooterProps) {
             <div className="footer__col">
               <p className="osd">ARCHIVO</p>
               <a href={site.gddUrl} download>
-                GDD (PDF)
+                GDD completo (PDF)
+              </a>
+              <a href={site.gddHighConceptUrl} download>
+                High Concept (PDF)
               </a>
               <a href={site.repo} target="_blank" rel="noreferrer">
                 GitHub
@@ -43,6 +46,15 @@ export default function Footer({ onOpenIntro }: FooterProps) {
                 Ver intro
               </button>
             </div>
+
+            <div className="footer__col footer__col--team">
+              <p className="osd">EQUIPO</p>
+              {site.team.map((name) => (
+                <span className="footer__member" key={name}>
+                  {name}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -52,8 +64,8 @@ export default function Footer({ onOpenIntro }: FooterProps) {
         </div>
 
         <p className="footer__disclaimer">
-          Videojuego de terror psicológico. No apto para menores de 15 años. Desarrollado por el
-          Equipo de Desarrollo.
+          Videojuego de terror psicológico. No apto para menores de 15 años. Desarrollado por Iris
+          Calizaya Condori, Mathias Adrian Pedraza Meyer y Juan Marcos Sirpa Canqui.
         </p>
       </div>
     </footer>

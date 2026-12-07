@@ -69,7 +69,7 @@ export default function GameSection() {
                           <span aria-hidden="true">▶</span> Insertar cinta
                         </button>
                         <p className="crt__hint">
-                          La primera carga descarga ≈129 MB. Si el teclado no responde, haz clic dentro
+                          La primera carga descarga ≈136 MB. Si el teclado no responde, haz clic dentro
                           del marco.
                         </p>
                       </div>
@@ -174,7 +174,7 @@ export default function GameSection() {
               </div>
 
               <p className="game-side__warning">
-                La primera carga descarga ≈129 MB. El juego se ejecuta en el navegador; no necesitas
+                La primera carga descarga ≈136 MB. El juego se ejecuta en el navegador; no necesitas
                 instalar nada.
               </p>
             </aside>

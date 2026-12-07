@@ -2,6 +2,7 @@ import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 
 const OUT = 'shots'
+const BASE = process.env.LOCAL_URL || 'http://localhost:5173/'
 fs.mkdirSync(OUT, { recursive: true })
 
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
@@ -24,7 +25,7 @@ page.on('console', (msg) => {
 page.on('pageerror', (err) => errors.push('PAGEERROR: ' + err.message))
 page.on('requestfailed', (req) => failed.push(`${req.url()} :: ${req.failure()?.errorText}`))
 
-await page.goto('http://127.0.0.1:5173/', { waitUntil: 'load' })
+await page.goto(BASE, { waitUntil: 'load' })
 await page.waitForTimeout(1000)
 
 check('Título del documento', (await page.title()).includes('Rebobinar'))
@@ -83,13 +84,46 @@ const seekTime = await page.evaluate(
 )
 check('El capítulo El Origen salta a ~19 s', seekTime > 17 && seekTime < 24, String(seekTime))
 
-const gddHref = await page.locator('.gdd-doc a.btn').getAttribute('href')
-check('Enlace del GDD apunta al PDF', Boolean(gddHref?.includes('GDD_Rebobinar_v1.0.pdf')), gddHref ?? '')
-const gddResp = await page.request.get(new URL(gddHref, page.url()).href)
+const gddHrefs = await page
+  .locator('.gdd-doc a.btn')
+  .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
 check(
-  'PDF del GDD responde 200',
+  'Enlace del GDD completo apunta al PDF',
+  gddHrefs.some((href) => href.includes('Rebobinar_Game_Design_Document.pdf')),
+  gddHrefs.join(' | '),
+)
+check(
+  'Enlace del High Concept apunta al PDF',
+  gddHrefs.some((href) => href.includes('GDD_Rebobinar_v1.0.pdf')),
+  gddHrefs.join(' | '),
+)
+check('La sección GDD muestra dos documentos', (await page.locator('.gdd-doc').count()) === 2)
+const gddResp = await page.request.get(
+  new URL('./docs/Rebobinar_Game_Design_Document.pdf', page.url()).href,
+)
+check(
+  'PDF del GDD completo responde 200',
   gddResp.status() === 200,
   `${gddResp.status()} ${gddResp.headers()['content-type']}`,
+)
+const highConceptResp = await page.request.get(
+  new URL('./docs/GDD_Rebobinar_v1.0.pdf', page.url()).href,
+)
+check(
+  'PDF del High Concept responde 200',
+  highConceptResp.status() === 200,
+  `${highConceptResp.status()} ${highConceptResp.headers()['content-type']}`,
+)
+const team = await page.locator('.footer__member').allTextContents()
+const expectedTeam = [
+  'Iris Calizaya Condori',
+  'Mathias Adrian Pedraza Meyer',
+  'Juan Marcos Sirpa Canqui',
+]
+check(
+  'Nombres del equipo en el footer',
+  expectedTeam.every((person) => team.includes(person)),
+  team.join(' | '),
 )
 
 const trailerResp = await page.request.get(new URL('./media/trailer.mp4', page.url()).href)
@@ -129,7 +163,7 @@ const mobile = await browser.newContext({
   hasTouch: true,
 })
 const mp = await mobile.newPage()
-await mp.goto('http://127.0.0.1:5173/', { waitUntil: 'load' })
+await mp.goto(BASE, { waitUntil: 'load' })
 await mp.waitForTimeout(900)
 if (await mp.locator('.intro-overlay').isVisible()) {
   await mp.locator('.intro-overlay .intro-crt__controls button', { hasText: 'SALTAR' }).click()

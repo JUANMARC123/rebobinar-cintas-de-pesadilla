@@ -718,27 +718,38 @@
 /* GDD                                                                 */
 /* ------------------------------------------------------------------ */
 
-.gdd-layout {
+.gdd-docs {
   display: grid;
-  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(28px, 5vw, 64px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(28px, 4vw, 56px);
 }
 
-.gdd-layout__doc {
+.gdd-docs__item {
   display: flex;
   justify-content: center;
 }
 
+.gdd-docs__item .gdd-doc {
+  width: min(540px, 100%);
+}
+
 .gdd-doc {
   position: relative;
-  width: min(500px, 100%);
+  display: flex;
+  flex-direction: column;
+  width: min(540px, 100%);
+  height: 100%;
   padding: clamp(24px, 4vw, 38px);
   border: 1px solid #b9a98c;
   background: var(--paper);
   box-shadow: 0 34px 80px rgba(0, 0, 0, 0.5);
   color: #1a1510;
   transform: rotate(-1deg);
+}
+
+.gdd-doc--alt {
+  transform: rotate(0.7deg);
 }
 
 .gdd-doc::before {
@@ -823,6 +834,13 @@
   font-size: 14px;
 }
 
+.gdd-doc__desc {
+  margin-top: 14px;
+  color: #4f4335;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .gdd-doc__toc {
   margin-top: 14px;
 }
@@ -840,6 +858,33 @@
   color: var(--tape-red);
   font-family: var(--font-osd);
   font-size: 7px;
+}
+
+.gdd-doc__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.gdd-doc__actions .btn {
+  margin-top: 0;
+}
+
+.gdd-doc__open {
+  color: #1a1510;
+  font-family: var(--font-osd);
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(26, 21, 16, 0.35);
+}
+
+.gdd-doc__open:hover {
+  color: var(--tape-red-deep);
+  border-color: var(--tape-red-deep);
 }
 
 .gdd-doc .btn {
@@ -875,6 +920,22 @@
   margin-top: 14px;
   color: var(--paper-dim);
   font-size: 17px;
+}
+
+.gdd-info--wide {
+  margin-top: clamp(36px, 6vw, 72px);
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+
+.gdd-info--wide h3 {
+  max-width: 22ch;
+}
+
+.gdd-info--wide .gdd-info__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 5vw, 64px);
 }
 
 .gdd-info__list {

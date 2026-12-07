@@ -5,7 +5,7 @@ const menuItems = [
   { href: '#jugar', key: 'PLAY', label: 'Jugar ahora', meta: 'WEBGL · TECLADO', accent: true },
   { href: '#trailer', key: 'TRÁILER', label: 'Ver el tráiler', meta: '32 S' },
   { href: '#descargar', key: 'DESCARGAR', label: 'Versión Windows', meta: 'X64' },
-  { href: '#gdd', key: 'GDD', label: 'Documento PDF', meta: 'V1.0' },
+  { href: '#gdd', key: 'GDD', label: 'Documento PDF', meta: `V${site.gddVersion}` },
   { href: '#controles', key: 'CONTROLES', label: 'Cómo sobrevivir', meta: 'WASD' },
 ]
 

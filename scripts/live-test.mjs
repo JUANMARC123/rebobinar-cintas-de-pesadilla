@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core'
 
-const URL = 'https://juanmarc123.github.io/rebobinar-cintas-de-pesadilla/'
+const URL = process.env.SITE_URL || 'https://juanmarc123.github.io/rebobinar-cintas-de-pesadilla/'
 const results = []
 const check = (name, ok, detail = '') => {
   results.push({ name, ok, detail })
@@ -92,10 +92,29 @@ async function run(name, channel) {
   check(`${name}: tráiler se reproduce`, Boolean(video) && !video.paused, JSON.stringify(video))
   await page.screenshot({ path: `shots/live-${name}-trailer.png` })
 
+  await page.locator('#gdd').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(900)
+  const gddCards = await page.locator('.gdd-doc').count()
+  check(`${name}: dos documentos GDD`, gddCards === 2, `tarjetas: ${gddCards}`)
+  await page.screenshot({ path: `shots/live-${name}-gdd.png` })
+
+  const team = await page.locator('.footer__member').allTextContents()
+  const expectedTeam = [
+    'Iris Calizaya Condori',
+    'Mathias Adrian Pedraza Meyer',
+    'Juan Marcos Sirpa Canqui',
+  ]
+  check(
+    `${name}: equipo en el footer`,
+    expectedTeam.every((person) => team.includes(person)),
+    team.join(' | '),
+  )
+
   for (const [label, path] of [
-    ['GDD', 'docs/GDD_Rebobinar_v1.0.pdf'],
+    ['GDD completo', 'docs/Rebobinar_Game_Design_Document.pdf'],
+    ['High Concept', 'docs/GDD_Rebobinar_v1.0.pdf'],
     ['tráiler', 'media/trailer.mp4'],
-    ['juego (data)', 'game/Build/Rebobinar%20Cintas%20de%20Pesadilla.data.unityweb'],
+    ['juego (data)', 'game/Build/Rebobinar%20Cintas.data.unityweb'],
   ]) {
     const res = await page.request.head(URL + path)
     check(

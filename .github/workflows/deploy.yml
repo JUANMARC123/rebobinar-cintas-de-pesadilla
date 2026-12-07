@@ -40,7 +40,7 @@ jobs:
             --pattern "Rebobinar_WebGL_v1.0.zip" \
             --dir webgl
           unzip -q webgl/Rebobinar_WebGL_v1.0.zip -d public/game
-          test -f "public/game/Build/Rebobinar Cintas de Pesadilla.data.unityweb"
+          test -f "public/game/Build/Rebobinar Cintas.data.unityweb"
 
       - name: Instalar dependencias
         run: npm ci

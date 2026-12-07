@@ -6,7 +6,6 @@
   .game-layout,
   .trailer-layout,
   .download-layout,
-  .gdd-layout,
   .controls-layout,
   .lore-house {
     grid-template-columns: minmax(0, 1fr);
@@ -43,10 +42,6 @@
   .download-layout__info {
     order: 1;
   }
-
-  .gdd-layout__doc {
-    justify-content: flex-start;
-  }
 }
 
 @media (max-width: 900px) {
@@ -59,6 +54,14 @@
 
   .gallery-item--5 {
     grid-column: span 12;
+  }
+
+  .gdd-docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gdd-info--wide .gdd-info__list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .section-head__ghost {
@@ -78,10 +81,6 @@
 
   .control-row {
     grid-template-columns: 120px minmax(0, 1fr);
-  }
-
-  .gdd-layout__doc {
-    justify-content: center;
   }
 
   .card-row {
@@ -122,6 +121,7 @@
   }
 
   .gdd-doc,
+  .gdd-doc--alt,
   .tape-box {
     transform: none;
   }

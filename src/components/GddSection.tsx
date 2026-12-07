@@ -11,6 +11,37 @@ const contents = [
   ['06', 'Victoria y derrota', 'Cómo se cierra la brecha y cómo se pierde la señal.'],
 ]
 
+const documents = [
+  {
+    id: 'gdd',
+    stamp: 'ARCHIVO 03',
+    kicker: 'DOCUMENTO OFICIAL · GDD',
+    subtitle: 'Game Design Document',
+    version: site.gddVersion,
+    pages: '10',
+    url: site.gddUrl,
+    description:
+      'Documento completo: concepto, narrativa, mecánicas, arte, sonido, producción y créditos.',
+    action: 'Descargar GDD completo (PDF)',
+    note: 'PDF · 10 páginas · Versión 1.1',
+    alt: false,
+  },
+  {
+    id: 'high-concept',
+    stamp: 'ARCHIVO 03 · B',
+    kicker: 'VERSIÓN BREVE · PARTE I',
+    subtitle: 'High Concept Document',
+    version: site.gddHighConceptVersion,
+    pages: '8',
+    url: site.gddHighConceptUrl,
+    description:
+      'La presentación breve: idea, tono, alcance, referencias y objetivos del proyecto.',
+    action: 'Descargar High Concept (PDF)',
+    note: 'PDF · 8 páginas · Versión 1.0',
+    alt: true,
+  },
+]
+
 export default function GddSection() {
   return (
     <section className="section" id="gdd" aria-labelledby="gdd-title">
@@ -18,87 +49,83 @@ export default function GddSection() {
         <Reveal>
           <SectionHeader
             index="04"
-            kicker="DOCUMENTO DE DISEÑO — PDF"
+            kicker="DOCUMENTOS DE DISEÑO — PDF"
             title="El expediente"
             headingId="gdd-title"
-            lead="El documento que explica la casa, las cintas y las reglas de la señal. La versión publicada y el GDD cuentan la misma historia."
+            lead="Dos documentos, una misma casa: el GDD completo v1.1 y la versión breve que presentó el proyecto. La versión publicada del juego sigue siendo la 1.0."
           />
         </Reveal>
 
-        <div className="gdd-layout">
-          <Reveal className="gdd-layout__doc">
-            <article className="gdd-doc">
-              <div className="gdd-doc__stamp" aria-hidden="true">
-                ARCHIVO 03
-              </div>
-
-              <p className="gdd-doc__kicker">DOCUMENTO DE DISEÑO · PARTE I</p>
-              <h3>Rebobinar: Cintas de Pesadilla</h3>
-              <p className="gdd-doc__sub">High Concept Document</p>
-
-              <dl className="gdd-doc__meta">
-                <div>
-                  <dt>Versión</dt>
-                  <dd>{site.version}</dd>
+        <div className="gdd-docs">
+          {documents.map((document, index) => (
+            <Reveal className="gdd-docs__item" delay={index * 100} key={document.id}>
+              <article className={`gdd-doc${document.alt ? ' gdd-doc--alt' : ''}`}>
+                <div className="gdd-doc__stamp" aria-hidden="true">
+                  {document.stamp}
                 </div>
-                <div>
-                  <dt>Páginas</dt>
-                  <dd>8</dd>
+
+                <p className="gdd-doc__kicker">{document.kicker}</p>
+                <h3>Rebobinar: Cintas de Pesadilla</h3>
+                <p className="gdd-doc__sub">{document.subtitle}</p>
+
+                <dl className="gdd-doc__meta">
+                  <div>
+                    <dt>Versión</dt>
+                    <dd>{document.version}</dd>
+                  </div>
+                  <div>
+                    <dt>Páginas</dt>
+                    <dd>{document.pages}</dd>
+                  </div>
+                  <div>
+                    <dt>Formato</dt>
+                    <dd>PDF</dd>
+                  </div>
+                </dl>
+
+                <p className="gdd-doc__desc">{document.description}</p>
+
+                <div className="gdd-doc__actions">
+                  <a className="btn btn--primary" href={document.url} download>
+                    {document.action} <span aria-hidden="true">↓</span>
+                  </a>
+                  <a
+                    className="gdd-doc__open"
+                    href={document.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Abrir en el navegador <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
-                <div>
-                  <dt>Formato</dt>
-                  <dd>PDF</dd>
-                </div>
-              </dl>
 
-              <ul className="gdd-doc__toc">
-                {contents.map(([n, title]) => (
-                  <li key={n}>
-                    <span>{n}</span>
-                    {title}
-                  </li>
-                ))}
-              </ul>
-
-              <a className="btn btn--primary" href={site.gddUrl} download>
-                Descargar GDD (PDF) <span aria-hidden="true">↓</span>
-              </a>
-              <p className="gdd-doc__note">PDF · 8 páginas · Versión {site.version}</p>
-            </article>
-          </Reveal>
-
-          <Reveal className="gdd-layout__info" delay={100}>
-            <div className="gdd-info">
-              <h3>Todo lo que hay detrás de la señal.</h3>
-              <p>
-                El GDD recoge el high concept, la historia, los personajes, las mecánicas y las
-                condiciones de victoria y derrota. Es el documento de referencia de la versión 1.0:
-                la casa, El Pasillo y El Origen.
-              </p>
-
-              <ul className="gdd-info__list">
-                {contents.map(([n, title, detail]) => (
-                  <li key={n}>
-                    <span>{n}</span>
-                    <div>
-                      <strong>{title}</strong>
-                      <p>{detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                className="btn btn--ghost"
-                href={site.gddUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Abrir en el navegador <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </Reveal>
+                <p className="gdd-doc__note">{document.note}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal className="gdd-info gdd-info--wide" delay={150}>
+          <h3>Todo lo que hay detrás de la señal.</h3>
+          <p>
+            El GDD completo (v1.1) recoge el high concept, la historia, los personajes, las
+            mecánicas y las condiciones de victoria y derrota. El High Concept (v1.0) es la versión
+            breve de presentación. Ambos acompañan a la versión 1.0 del juego: la casa, El Pasillo
+            y El Origen.
+          </p>
+
+          <ul className="gdd-info__list">
+            {contents.map(([n, title, detail]) => (
+              <li key={n}>
+                <span>{n}</span>
+                <div>
+                  <strong>{title}</strong>
+                  <p>{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   )

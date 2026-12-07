@@ -6,7 +6,7 @@ export default defineConfig({
   base: './',
   server: {
     watch: {
-      // El build WebGL pesa ~129 MB y el watcher de Windows falla con EBUSY.
+      // El build WebGL pesa ~137 MB y el watcher de Windows falla con EBUSY.
       ignored: ['**/public/game/**'],
     },
   },
